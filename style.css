@@ -28,6 +28,10 @@ body {
   scroll-behavior: smooth;
 }
 
+main {
+  padding-top: 90px;
+}
+
 img {
   width: 100%;
   display: block;
@@ -42,6 +46,18 @@ a {
 
 h1, h2, h3, h4 {
   font-weight: 700;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .container {
@@ -141,6 +157,12 @@ h1, h2, h3, h4 {
   color: var(--light);
   font-size: 1.5rem;
   cursor: pointer;
+  background: none;
+  border: none;
+}
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
 }
 
 /* ========== HERO SECTION ========== */
@@ -174,6 +196,12 @@ h1, h2, h3, h4 {
   left: 10%;
   color: #fff;
   animation: fadeInUp 1.2s ease forwards;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.75);
 }
 .slide-layer h2 {
   font-size: 2.8rem;
@@ -309,6 +337,46 @@ h1, h2, h3, h4 {
   letter-spacing: 0.5px;
 }
 
+/* ========== HIGHLIGHTS ========== */
+.highlights {
+  padding: 4rem 0;
+  background: rgba(17,17,17,0.8);
+  backdrop-filter: blur(6px);
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.highlight-card {
+  background: #181818;
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.highlight-card i {
+  font-size: 1.8rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.highlight-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(220,38,38,0.4);
+}
+
+.highlight-card p {
+  color: var(--gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
 /* ========== PRODUCTS ========== */
 .products-section {
   padding: 6rem 0;
@@ -438,6 +506,89 @@ h1, h2, h3, h4 {
   box-shadow: var(--shadow);
 }
 
+/* ========== WHY ORIN ========== */
+.why-section {
+  padding: 6rem 0;
+  background: #101010;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.why-text p {
+  color: var(--gray);
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.why-list {
+  list-style: none;
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.why-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  color: #ddd;
+}
+
+.why-list i {
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin-top: 0.2rem;
+}
+
+.why-card {
+  background: linear-gradient(160deg, rgba(220,38,38,0.9), rgba(10,10,10,0.95));
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.why-card p {
+  color: rgba(255,255,255,0.9);
+  line-height: 1.7;
+}
+
+.stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.stat-pills span {
+  background: rgba(255,255,255,0.15);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.about-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.about-stats span {
+  background: rgba(220,38,38,0.1);
+  border: 1px solid rgba(220,38,38,0.4);
+  border-radius: 30px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
 /* ========== CONTACT ========== */
 .contact-section {
   padding: 6rem 0;
@@ -451,6 +602,13 @@ h1, h2, h3, h4 {
 .contact-info p {
   margin-bottom: 1rem;
   font-size: 1rem;
+}
+.contact-info a {
+  color: var(--light);
+}
+.contact-info a:hover,
+.contact-info a:focus {
+  color: var(--primary);
 }
 .contact-info i {
   color: var(--primary);
@@ -500,6 +658,103 @@ h1, h2, h3, h4 {
   font-size: 0.9rem;
 }
 
+/* ========== TESTIMONIALS ========== */
+.testimonials {
+  padding: 6rem 0;
+  background: rgba(12,12,12,0.92);
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.testimonial-card {
+  background: #181818;
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.testimonial-card blockquote {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #eee;
+  margin-bottom: 1.5rem;
+}
+
+.testimonial-card .name {
+  font-weight: 600;
+  color: #fff;
+  display: block;
+}
+
+.testimonial-card .role {
+  color: var(--gray);
+  font-size: 0.85rem;
+}
+
+/* ========== CTA BANNER ========== */
+.cta-banner {
+  padding: 4rem 0;
+  background: linear-gradient(120deg, rgba(220,38,38,0.85), rgba(5,5,5,0.95));
+}
+
+.cta-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.cta-content h2 {
+  font-size: 2rem;
+}
+
+.cta-content p {
+  color: rgba(255,255,255,0.85);
+  max-width: 600px;
+}
+
+.cta-content .btn {
+  white-space: nowrap;
+}
+
+/* ========== BACK TO TOP ========== */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 1500;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover,
+.back-to-top:focus {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
 /* ========== ANIMATIONS ========== */
 @keyframes fadeInUp {
   0% { opacity: 0; transform: translateY(30px); }
@@ -532,6 +787,23 @@ h1, h2, h3, h4 {
   }
   .nav-links.open { right: 0; }
   .menu-toggle { display: block; }
-  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .about-grid,
+  .contact-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+  .cta-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .slide-layer { left: 8%; right: 8%; }
   .slide-layer h2 { font-size: 2rem; }
+}
+
+@media (max-width: 576px) {
+  .hero-slider { height: 80vh; }
+  .slide-layer h2 { font-size: 1.8rem; }
+  .btn { width: 100%; text-align: center; }
+  .highlight-card { padding: 1.5rem 1.2rem; }
+  .cta-content h2 { font-size: 1.6rem; }
 }
