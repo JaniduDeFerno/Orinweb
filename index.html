@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORIN | Lighting Up Homes • Simplifying Lives</title>
+  <meta name="description" content="ORIN — Premium LED lighting and home appliances across Sri Lanka.">
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Floating Ambient Lights -->
+  <div class="ambient-bg">
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+    <div class="glow glow3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <h1>ORIN</h1>
+        <span>Lighting Up Homes</span>
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-slider">
+    <div class="slides">
+      <div class="slide active" style="background-image: url('images/hero1.jpg');">
+        <div class="slide-layer">
+          <h2>Lighting Up Homes</h2>
+          <p>Explore elegant LED lighting for every space in your home.</p>
+          <a href="#categories" class="btn btn-primary">Shop Now</a>
+        </div>
+      </div>
+      <div class="slide" style="background-image: url('images/hero2.jpg');">
+        <div class="slide-layer">
+          <h2>Modern Kitchen Appliances</h2>
+          <p>Reliable cookers and burners built for Sri Lankan homes.</p>
+          <a href="#products" class="btn btn-primary">View Products</a>
+        </div>
+      </div>
+      <div class="slide" style="background-image: url('images/hero3.jpg');">
+        <div class="slide-layer">
+          <h2>Energy Efficient Solutions</h2>
+          <p>Save energy while brightening your world with ORIN LEDs.</p>
+          <a href="#about" class="btn btn-secondary">Learn More</a>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="prev"><i class="fas fa-chevron-left"></i></button>
+      <div class="dots"></div>
+      <button class="next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="categories" class="categories-section fade-up">
+    <div class="container">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="category-grid">
+        <div class="category-card" data-tilt>
+          <img src="images/led-bulb.jpg" alt="LED Lighting">
+          <div class="overlay"><span>Shop Now</span></div>
+          <h3>LED Lighting Series</h3>
+          <p>Bulbs, Panels, Floodlights, Solar, and Emergency Lights</p>
+        </div>
+        <div class="category-card" data-tilt>
+          <img src="images/rice-cooker.jpg" alt="Rice Cooker">
+          <div class="overlay"><span>Shop Now</span></div>
+          <h3>Kitchen Appliances</h3>
+          <p>Rice Cookers, Gas Burners, Electric Kettles, Fans</p>
+        </div>
+        <div class="category-card" data-tilt>
+          <img src="images/speaker.jpg" alt="Electronics">
+          <div class="overlay"><span>Shop Now</span></div>
+          <h3>Electronics</h3>
+          <p>Speakers, DVD Players, and Entertainment Gear</p>
+        </div>
+        <div class="category-card" data-tilt>
+          <img src="images/promo.jpg" alt="Promotions">
+          <div class="overlay"><span>Shop Now</span></div>
+          <h3>Promotions</h3>
+          <p>Event Management, LED Screens, Vehicle Branding</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="products-section fade-up">
+    <div class="container">
+      <h2 class="section-title">Featured Products</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="images/led-bulb.jpg" alt="HP LED Bulb Series" loading="lazy">
+          <button class="fav"><i class="fa-regular fa-heart"></i></button>
+          <h3>HP LED Bulb Series</h3>
+          <p>5W–22W | Energy efficient, long-lasting illumination.</p>
+          <button class="btn-view" data-open>Quick View</button>
+        </div>
+
+        <div class="product-card">
+          <img src="images/rice-cooker.jpg" alt="Rice Cooker" loading="lazy">
+          <button class="fav"><i class="fa-regular fa-heart"></i></button>
+          <h3>ORIN 1.8L Rice Cooker</h3>
+          <p>Cook & warm functions, 1-year warranty.</p>
+          <button class="btn-view" data-open>Quick View</button>
+        </div>
+
+        <div class="product-card">
+          <img src="images/gas-burner.jpg" alt="Gas Burner" loading="lazy">
+          <button class="fav"><i class="fa-regular fa-heart"></i></button>
+          <h3>Double Gas Burner</h3>
+          <p>Thick panel, auto ignition, porcelain grill.</p>
+          <button class="btn-view" data-open>Quick View</button>
+        </div>
+
+        <div class="product-card">
+          <img src="images/flood-light.jpg" alt="Flood Light" loading="lazy">
+          <button class="fav"><i class="fa-regular fa-heart"></i></button>
+          <h3>Flood Light Series</h3>
+          <p>10W–100W | Outdoor, waterproof, long life.</p>
+          <button class="btn-view" data-open>Quick View</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick View Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <img id="modal-img" src="" alt="Product Image">
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about" class="about-section fade-up">
+    <div class="container about-grid">
+      <div class="about-text">
+        <h2>About ORIN</h2>
+        <p>ORIN, a brand under Darshana Enterprises, specializes in the import, manufacturing, and island-wide distribution of high-quality LED bulbs and home appliances.</p>
+        <p>With a focus on innovation, quality, and sustainability, ORIN continues to serve customers across Sri Lanka.</p>
+        <blockquote>"Lighting Up Homes • Simplifying Lives"</blockquote>
+      </div>
+      <div class="about-image">
+        <img src="images/about.jpg" alt="About ORIN">
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section fade-up">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p><i class="fas fa-map-marker-alt"></i> No:108/3A, Puwakwatta Road, Meegoda</p>
+          <p><i class="fas fa-phone"></i> 011 217 5070 | 077 316 1551</p>
+          <p><i class="fas fa-envelope"></i> contact@orin.lk</p>
+        </div>
+        <form class="contact-form">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>ORIN</h3>
+        <p>High-quality LED bulbs and appliances, lighting up homes and simplifying lives.</p>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <p class="copyright">© 2025 ORIN | All Rights Reserved</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
