@@ -12,16 +12,21 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ========== MOBILE MENU ========== */
   const menuToggle = document.querySelector(".menu-toggle");
   const navLinks = document.querySelector(".nav-links");
-  menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-    menuToggle.querySelector("i").classList.toggle("fa-times");
-  });
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuToggle.querySelector("i").classList.remove("fa-times");
+  if (menuToggle && navLinks) {
+    const toggleMenu = () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.querySelector("i").classList.toggle("fa-times", isOpen);
+    };
+    menuToggle.addEventListener("click", toggleMenu);
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.querySelector("i").classList.remove("fa-times");
+      });
     });
-  });
+  }
 
   /* ========== HERO SLIDER ========== */
   const slides = document.querySelectorAll(".slide");
@@ -31,17 +36,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
   slides.forEach((_, i) => {
     const dot = document.createElement("div");
-    if (i === 0) dot.classList.add("active");
+    if (i === 0) {
+      dot.classList.add("active");
+      dot.setAttribute("aria-selected", "true");
+      dot.tabIndex = 0;
+    } else {
+      dot.setAttribute("aria-selected", "false");
+      dot.tabIndex = -1;
+    }
+    dot.setAttribute("role", "tab");
+    dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
     dotsContainer.appendChild(dot);
     dot.addEventListener("click", () => showSlide(i));
+    dot.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        showSlide(i);
+      }
+    });
   });
   const dots = document.querySelectorAll(".dots div");
 
   function showSlide(index) {
     slides[current].classList.remove("active");
     dots[current].classList.remove("active");
+    dots[current].setAttribute("aria-selected", "false");
+    dots[current].tabIndex = -1;
     slides[index].classList.add("active");
     dots[index].classList.add("active");
+    dots[index].setAttribute("aria-selected", "true");
+    dots[index].tabIndex = 0;
     current = index;
   }
   function nextSlide() {
@@ -75,10 +99,11 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ========== FAVORITES TOGGLE ========== */
   document.querySelectorAll(".fav").forEach((btn) => {
     btn.addEventListener("click", () => {
-      btn.classList.toggle("active");
+      const isActive = btn.classList.toggle("active");
       const icon = btn.querySelector("i");
       icon.classList.toggle("fa-solid");
       icon.classList.toggle("fa-regular");
+      btn.setAttribute("aria-pressed", isActive);
     });
   });
 
@@ -88,25 +113,43 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalImg = document.getElementById("modal-img");
   const modalTitle = document.getElementById("modal-title");
   const modalDesc = document.getElementById("modal-desc");
+  let lastFocusedElement = null;
 
   document.querySelectorAll("[data-open]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      lastFocusedElement = document.activeElement;
       const card = btn.closest(".product-card");
-      modalImg.src = card.querySelector("img").src;
+      const cardImage = card.querySelector("img");
+      modalImg.src = cardImage.src;
+      modalImg.alt = cardImage.alt || "Product preview";
       modalTitle.textContent = card.querySelector("h3").textContent;
       modalDesc.textContent = card.querySelector("p").textContent;
       modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
+      closeModal.focus();
     });
   });
   closeModal.addEventListener("click", () => {
     modal.classList.remove("active");
+    modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    if (lastFocusedElement) lastFocusedElement.focus();
   });
   modal.addEventListener("click", (e) => {
     if (e.target === modal) {
       modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("active")) {
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastFocusedElement) lastFocusedElement.focus();
     }
   });
 
@@ -177,6 +220,19 @@ document.addEventListener("DOMContentLoaded", () => {
       g.style.transform = `translate(${x * 50 * (i + 1)}px, ${y * 30 * (i + 1)}px)`;
     });
   });
+
+  /* ========== BACK TO TOP BUTTON ========== */
+  const backToTop = document.querySelector(".back-to-top");
+  if (backToTop) {
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 400) backToTop.classList.add("visible");
+      else backToTop.classList.remove("visible");
+    });
+  }
 });
 
 /* ========== TOAST STYLE ========== */
